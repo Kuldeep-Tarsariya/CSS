@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pseudo Class and Pseudo Element</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px #0005;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5b5bd6;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 250px;
+            padding: 25px;
+            background: #f7f8ff;
+            border-radius: 18px;
+            border-top: 5px solid #667eea;
+        }
+
+        .card h2 {
+            color: #444;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .card p::first-letter {
+            color: #e67e22;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .card p::after {
+            content: " ✦";
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 8px #667eea55;
+        }
+
+        li:first-child {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        li:last-child {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        li::marker {
+            color: #764ba2;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Pseudo Class & Pseudo Element</h1>
+
+        <p class="subtitle">
+            Demonstration of CSS pseudo classes and pseudo elements
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Pseudo Element</h2>
+                <p>
+                    Pseudo elements style a specific part of an HTML element.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Pseudo Class</h2>
+                <p>
+                    Pseudo classes define a special state of an element.
+                </p>
+
+                <input type="text" placeholder="Click here">
+                <br><br>
+                <button>Hover Me</button>
+            </div>
+
+            <div class="card">
+                <h2>List Styling</h2>
+
+                <ul>
+                    <li>First Item</li>
+                    <li>Second Item</li>
+                    <li>Last Item</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <footer>
+            CSS Practical | Web Development
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Practical 3 (Variant 2) - Animation Assignment</title>
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        /* ----------------------------------------------------
+           TRACK AREA BOX
+           ---------------------------------------------------- */
+        .track-container {
+            width: 500px;
+            height: 150px;
+            background-color: #ffffff;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin: 40px auto;
+            position: relative; /* Essential for absolute child positioning */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        /* ----------------------------------------------------
+           MOVING BALL ELEMENT PROPERTIES
+           ---------------------------------------------------- */
+        .moving-ball {
+            width: 40px;
+            height: 40px;
+            background-color: #3498db;
+            border-radius: 50%; /* Perfect circle */
+            position: absolute;
+            top: 55px; /* Centers the ball vertically inside the 150px track */
+            
+            /* Student Animation Property Binding Block */
+            animation-name: slideAndBounce;
+            animation-duration: 3s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate; /* Bounces back and forth smoothly */
+            animation-timing-function: ease-in-out;
+        }
+
+        /* ----------------------------------------------------
+           KEYFRAMES TIMELINE (Path Tracking)
+           ---------------------------------------------------- */
+        @keyframes slideAndBounce {
+            0% {
+                left: 20px; /* Starting position on left side */
+                background-color: #3498db; /* Blue */
+                transform: scale(1);
+            }
+            50% {
+                background-color: #9b59b6; /* Changes to Purple in middle */
+                transform: scale(1.2); /* Grows slightly larger at peak midpoint */
+            }
+            100% {
+                left: 440px; /* Ends right before hitting the 500px container boundary */
+                background-color: #e67e22; /* Orange at finish line */
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Practical 3 (Alternative): 2D Translational Animation Path</h2>
+    <p>Objective: Implement a moving coordinate path tracking element using CSS transforms and layout positioning.</p>
+
+    <!-- Track container showing the animation bounds -->
+    <div class="track-container">
+        <!-- The ball element that runs the slideAndBounce keyframe loop -->
+        <div class="moving-ball"></div>
+    </div>
+
+</body>
+</html>

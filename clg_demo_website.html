@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Department Intranet</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fb;
+        color: #172033;
+        line-height: 1.6;
+      }
+
+      header {
+        color: white;
+        background: linear-gradient(135deg, #071952, #088395, #35a29f);
+      }
+
+      .top {
+        text-align: center;
+        padding: 35px 20px;
+      }
+
+      .top h1 {
+        font-size: 38px;
+        letter-spacing: 2px;
+      }
+
+      .top p {
+        margin-top: 5px;
+        font-size: 16px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 12px;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        background: white;
+        color: #087f8c;
+      }
+
+      main {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .hero {
+        margin: 35px 0;
+        display: flex;
+        align-items: center;
+        gap: 35px;
+        padding: 40px;
+        border-radius: 15px;
+        color: white;
+        background: linear-gradient(120deg, #0b3c5d, #328cc1);
+      }
+
+      .hero-text {
+        flex: 1;
+      }
+
+      .hero-text h2 {
+        font-size: 38px;
+        margin-bottom: 15px;
+      }
+
+      .hero-text p {
+        font-size: 17px;
+        margin-bottom: 25px;
+      }
+
+      button {
+        border: none;
+        padding: 12px 22px;
+        border-radius: 6px;
+        background: white;
+        color: #075985;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #dff6ff;
+      }
+
+      .hero-image {
+        flex: 1;
+      }
+
+      .hero-image img {
+        width: 100%;
+        max-width: 100%;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+
+      .main-content,
+      aside {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .main-content h2,
+      aside h2,
+      .features h2 {
+        color: #075985;
+        margin-bottom: 20px;
+      }
+
+      .announcement {
+        border-left: 4px solid #0ea5a8;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+        background: #f5fbfc;
+      }
+
+      .announcement h3 {
+        color: #123c69;
+      }
+
+      .announcement span {
+        color: #777;
+        font-size: 13px;
+      }
+
+      aside a {
+        display: block;
+        padding: 12px;
+        margin: 8px 0;
+        color: #075985;
+        text-decoration: none;
+        background: #eef8fb;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+
+      aside a:hover {
+        color: white;
+        background: linear-gradient(90deg, #087f8c, #05a6c9);
+      }
+
+      .features {
+        margin-bottom: 40px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        text-align: center;
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+      }
+
+      .icon {
+        width: 60px;
+        height: 60px;
+        margin: auto auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 27px;
+        background: linear-gradient(135deg, #d9f9ff, #a7e8ed);
+      }
+
+      .card h3 {
+        color: #075985;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .event-section {
+        display: flex;
+        align-items: center;
+        gap: 35px;
+        margin-bottom: 45px;
+        padding: 30px;
+        background: linear-gradient(135deg, #ffffff, #eaf8fa);
+        border-radius: 15px;
+      }
+
+      .event-image {
+        flex: 1;
+      }
+
+      .event-image img {
+        width: 100%;
+        max-width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .event-text {
+        flex: 1;
+      }
+
+      .event-text h2 {
+        color: #075985;
+        margin-bottom: 15px;
+      }
+
+      .event-text p {
+        margin-bottom: 20px;
+        color: #555;
+      }
+
+      .event-text button {
+        background: linear-gradient(90deg, #075985, #0ea5a8);
+        color: white;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px 15px;
+        color: white;
+        background: linear-gradient(135deg, #071952, #064663);
+      }
+
+      footer p {
+        font-size: 14px;
+        margin-top: 5px;
+      }
+
+      @media (max-width: 900px) {
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero,
+        .event-section {
+          flex-direction: column;
+        }
+
+        .hero-text,
+        .hero-image,
+        .event-text,
+        .event-image {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .top h1 {
+          font-size: 28px;
+        }
+
+        nav {
+          flex-direction: column;
+        }
+
+        nav a {
+          text-align: center;
+        }
+
+        .hero {
+          padding: 25px;
+        }
+
+        .hero-text h2 {
+          font-size: 28px;
+        }
+
+        .content {
+          grid-template-columns: 1fr;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-image img,
+        .event-image img {
+          height: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <h1>IT DEPARTMENT</h1>
+        <p>Information Technology Intranet Portal</p>
+      </div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Faculty</a>
+        <a href="#">Students</a>
+        <a href="#">Events</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <h2>Welcome to IT Department</h2>
+          <p>
+            Your central intranet portal for department announcements, academic
+            resources and activities.
+          </p>
+          <button>Explore Department</button>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+            alt="Information Technology"
+          />
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="main-content">
+          <h2>Latest Announcements</h2>
+          <div class="announcement">
+            <h3>Internal Examination Schedule</h3>
+            <p>Internal examination schedule has been uploaded.</p>
+            <span>19 September 2026</span>
+          </div>
+          <div class="announcement">
+            <h3>Project Submission</h3>
+            <p>Students are requested to submit their project reports.</p>
+            <span>17 September 2026</span>
+          </div>
+          <div class="announcement">
+            <h3>Technical Workshop</h3>
+            <p>Web development workshop will be conducted this month.</p>
+            <span>15 September 2026</span>
+          </div>
+        </div>
+
+        <aside>
+          <h2>Quick Links</h2>
+          <a href="#">Student Portal</a>
+          <a href="#">Faculty Portal</a>
+          <a href="#">Time Table</a>
+          <a href="#">Study Material</a>
+          <a href="#">Examination Cell</a>
+          <a href="#">Department Notice</a>
+        </aside>
+      </section>
+
+      <section class="features">
+        <h2>Department Resources</h2>
+        <div class="cards">
+          <div class="card">
+            <div class="icon">💻</div>
+            <h3>Computer Lab</h3>
+            <p>Access information about department computer laboratories.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📚</div>
+            <h3>Study Material</h3>
+            <p>Find notes, assignments and useful academic resources.</p>
+          </div>
+          <div class="card">
+            <div class="icon">👨‍🏫</div>
+            <h3>Faculty</h3>
+            <p>View faculty information and department staff details.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📅</div>
+            <h3>Events</h3>
+            <p>Stay updated with seminars, workshops and technical events.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="event-section">
+        <div class="event-image">
+          <img
+            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80"
+            alt="IT Department Event"
+          />
+        </div>
+        <div class="event-text">
+          <h2>Upcoming Technical Events</h2>
+          <p>
+            Participate in technical seminars, coding competitions, workshops
+            and other activities organized by the IT department.
+          </p>
+          <button>View Events</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <h3>Information Technology Department</h3>
+      <p>College Intranet Portal</p>
+      <p>© 2026 IT Department. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

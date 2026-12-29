@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Selectors Practical</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+      }
+
+      #main-heading {
+        color: white;
+        text-align: center;
+        font-size: 42px;
+        margin-bottom: 10px;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px 0;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .subtitle {
+        color: #eeeeee;
+        font-size: 18px;
+      }
+
+      .content {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background-color: white;
+        width: 300px;
+        min-height: 280px;
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      .card h2 {
+        color: #5a4fcf;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .card p {
+        color: #555555;
+        text-align: center;
+        line-height: 1.7;
+      }
+
+      .class-text {
+        color: #00897b !important;
+        background-color: #e0f2f1;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      #id-text {
+        color: #e53935;
+        background-color: #ffebee;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .example {
+        background-color: #f4f4f4;
+        color: #333333;
+        padding: 12px;
+        border-left: 5px solid #667eea;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        margin-top: 20px;
+      }
+
+      footer {
+        margin-top: 45px;
+        text-align: center;
+        color: white;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1 id="main-heading">CSS Selectors</h1>
+        <p class="subtitle">
+          Practical Demonstration of Class, ID and Element Selectors
+        </p>
+      </header>
+
+      <section class="content">
+        <div class="card">
+          <h2>Element Selector</h2>
+          <p>
+            The element selector selects HTML elements directly using their tag
+            name.
+          </p>
+          <div class="example">body { background-color: ...; }</div>
+        </div>
+
+        <div class="card">
+          <h2>Class Selector</h2>
+          <p class="class-text">
+            The class selector is used to style multiple HTML elements having
+            the same class name.
+          </p>
+          <div class="example">.class-text { color: ...; }</div>
+        </div>
+
+        <div class="card">
+          <h2>ID Selector</h2>
+          <p id="id-text">
+            The ID selector is used to style a unique HTML element.
+          </p>
+          <div class="example">#id-text { color: ...; }</div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

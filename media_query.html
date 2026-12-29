@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive Design</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6ff;
+        }
+
+        header {
+            padding: 45px;
+            text-align: center;
+            color: white;
+            background: #667eea;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            display: flex;
+            gap: 25px;
+        }
+
+        .card {
+            flex: 1;
+            padding: 30px;
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px #0002;
+            border-top: 5px solid #667eea;
+        }
+
+        .card h2 {
+            color: #667eea;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                background: #fff0f3;
+            }
+
+            header {
+                background: #e63946;
+            }
+
+            .container {
+                flex-direction: column;
+                width: 85%;
+            }
+
+            .card {
+                border-top-color: #e63946;
+            }
+
+            .card h2 {
+                color: #e63946;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 750px) {
+            body {
+                background: #fff8e7;
+            }
+
+            header {
+                background: #f39c12;
+            }
+
+            .card {
+                border-top-color: #f39c12;
+            }
+
+            .card h2 {
+                color: #f39c12;
+            }
+        }
+
+        @media (min-width: 751px) {
+            body {
+                background: #eef3ff;
+            }
+
+            header {
+                background: #667eea;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Responsive Web Design</h1>
+        <p>Theme changes according to screen size</p>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Mobile</h2>
+            <p>Red theme for screens below 600px.</p>
+        </div>
+
+        <div class="card">
+            <h2>Tablet</h2>
+            <p>Orange theme for screens from 601px to 750px.</p>
+        </div>
+
+        <div class="card">
+            <h2>Desktop</h2>
+            <p>Blue theme for screens above 750px.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Variables</title>
+
+    <style>
+        :root{
+            --main:#667eea;
+            --light:#f3f5ff;
+        }
+
+        body{
+            margin:0;
+            font-family:Arial;
+        }
+
+        .box{
+            width:80%;
+            max-width:650px;
+            margin:70px auto;
+            padding:35px;
+            text-align:center;
+            background:white;
+            border-radius:25px;
+            box-shadow:0 15px 35px #0004;
+        }
+
+        h1{
+            color:var(--main);
+            font-size:40px;
+        }
+
+        .global{
+            background:var(--light);
+            color:var(--main);
+            padding:20px;
+            margin:20px;
+            border-radius:15px;
+        }
+
+        .local{
+            --local:#e67e22;
+            background:#fff3e0;
+            color:var(--local);
+            padding:20px;
+            margin:20px;
+            border-radius:15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h1>CSS Variables</h1>
+        <p>Global and Local Variables</p>
+
+        <div class="global">
+            <h2>Global Variable</h2>
+            <p>Used throughout the webpage</p>
+        </div>
+
+        <div class="local">
+            <h2>Local Variable</h2>
+            <p>Used only inside this section</p>
+        </div>
+    </div>
+
+</body>
+</html>
